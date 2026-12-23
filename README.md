@@ -8,6 +8,6 @@ Open `index.html` in a browser. The site uses plain HTML, CSS and JavaScript and
 
 ## GitHub Pages
 
-Publish the repository from the `main` branch and root folder in **Settings → Pages**, or use the included GitHub Actions workflow with **GitHub Actions** selected as the Pages source.
+The included GitHub Actions workflow publishes the site on pushes to `main`. Select **GitHub Actions** as the source under **Settings → Pages**.
 
-The expected project URL is https://zeeshan2alam.github.io/portfolio/.
+[View the portfolio](https://zeeshan2alam.github.io/portfolio/)
