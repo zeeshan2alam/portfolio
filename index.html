@@ -1,102 +1,127 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08080f">
-  <meta name="description" content="Zeeshan Alam's software engineering portfolio. Python, APIs, web applications and computer vision.">
-  <title>Zeeshan Alam | Software Engineer</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090811">
+  <title>Zeeshan Alam · Software Engineer</title>
+  <meta name="description" content="Explore Zeeshan Alam’s Python projects, FastAPI services, computer vision skills and software engineering portfolio.">
+  <meta property="og:title" content="Zeeshan Alam · Software Engineer">
+  <meta property="og:description" content="Python, APIs and computer vision. Explore my projects and try interactive demos.">
+  <meta property="og:image" content="https://zeeshan2alam.github.io/portfolio/assets/hero.jpg">
+  <link rel="icon" href="assets/za.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/hero.jpg">
+  <script>try{if(localStorage.getItem('za-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
   <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="effects.css">
+  <link rel="stylesheet" href="projects.css">
+  <link rel="stylesheet" href="activity.css">
   <script src="orb.js" defer></script>
+  <script src="projects.js" defer></script>
+  <script src="activity.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="assistant.js" defer></script>
 </head>
 <body>
-  <div id="portfolio-intro" class="portfolio-intro" role="dialog" aria-modal="true" aria-labelledby="intro-title" hidden>
-    <div class="intro-content">
-      <div class="intro-orb-wrap" aria-hidden="true"><span class="intro-orbit"></span><canvas id="intro-orb"></canvas></div>
-      <p class="intro-kicker">Software Engineering Portfolio</p>
-      <h2 id="intro-title">Zeeshan Alam</h2>
-      <p class="intro-role">Code · Creativity · Results</p>
-      <div class="intro-progress" aria-hidden="true"></div>
+  <a href="#main" class="skip">Skip to content</a>
+  <dialog id="intro" aria-labelledby="intro-title">
+    <div class="entry-scene">
+      <div class="entry-portal" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="entry-title"><div class="entry-logo" aria-hidden="true">ZA</div><h2 id="intro-title">Zeeshan Alam</h2><p>Software Engineer</p></div>
+      <button type="button" class="skip-intro" autofocus>Skip intro <span data-icon="skip"></span></button>
     </div>
-    <button id="skip-intro" class="intro-skip" type="button">Skip intro →</button>
-  </div>
-  <canvas id="travel-orb" class="travel-orb" aria-hidden="true"></canvas>
-  <a class="skip" href="#main">Skip to content</a>
+  </dialog>
+  <canvas id="sky" aria-hidden="true"></canvas><div id="pointer" aria-hidden="true"></div>
   <header class="site-header">
     <div class="wrap nav-wrap">
-      <a class="brand" href="#home" aria-label="Zeeshan Alam, home"><span class="monogram">ZA</span><span class="brand-name">Zeeshan Alam<br>Software Engineer</span></a>
-      <button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu</button>
+      <a href="#home" class="brand" aria-label="Zeeshan Alam home"><img src="assets/za.svg" width="62" height="42" alt=""><span>Zeeshan Alam</span></a>
       <nav id="navigation" aria-label="Main navigation">
-        <a class="active" href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+        <a href="#home" aria-current="location">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#github">GitHub</a><a href="#journey">Journey</a>
       </nav>
-      <a class="pill header-cta" href="#contact">Let's Talk <span aria-hidden="true">↗</span></a>
+      <div class="nav-tools">
+        <button type="button" class="icon-btn" id="theme" aria-label="Use light theme"><span data-icon="sun"></span></button>
+        <a class="button hire magnet" href="#contact"><span data-icon="mail"></span> Hire me</a>
+        <button type="button" class="icon-btn menu" aria-expanded="false" aria-controls="navigation" aria-label="Open menu"><span data-icon="menu"></span></button>
+      </div>
     </div>
+    <div class="reading-progress" aria-hidden="true"></div>
   </header>
   <main id="main">
-    <section id="home" class="hero">
+    <section class="hero" id="home" aria-labelledby="name">
       <div class="hero-art" aria-hidden="true"></div>
-      <div class="hero-light" aria-hidden="true"></div>
-      <canvas id="hero-orb" class="hero-orb" aria-hidden="true"></canvas>
+      <canvas id="hero-orb" aria-hidden="true"></canvas>
       <div class="wrap hero-content">
-        <div class="eyebrow"><span class="status-dot"></span> SOFTWARE ENGINEERING PORTFOLIO</div>
-        <h1>SOFTWARE<br><span>ENGINEERING</span><br>SOLUTIONS</h1>
-        <p class="hero-tag">Code. Creativity. Results.</p>
-        <p class="hero-description">I build practical web applications, APIs and computer vision solutions with Python and modern web technologies.</p>
-        <div class="actions"><a class="pill" href="#projects">Explore Projects <span aria-hidden="true">→</span></a><a class="text-action" href="#about"><span class="play" aria-hidden="true">▷</span> About Me</a></div>
+        <div class="available"><i></i>Open to work</div>
+        <h1 id="name"><span class="hello">Hi, I’m</span> Zeeshan Alam<span class="period">.</span></h1>
+        <div class="role"><span class="prompt" data-icon="code"></span><span id="role" aria-hidden="true">Software Engineer</span><i aria-hidden="true"></i><span class="sr-only">Software Engineer and Python Developer</span></div>
+        <p>I build web apps and APIs with Python, and turn live video into interactive experiences with OpenCV.</p>
+        <div class="actions">
+          <a class="button primary magnet" href="#projects"><span data-icon="layers"></span>Explore projects</a>
+          <a class="button ghost magnet" href="assets/zeeshan-alam-resume.pdf" download="Zeeshan-Alam-Resume.pdf"><span data-icon="download"></span>Download résumé</a>
+        </div>
+        <div class="socials"><a href="https://github.com/zeeshan2alam" aria-label="GitHub profile"><span data-icon="github"></span></a><a href="https://www.linkedin.com/in/zeeshan-alam-4ab054428/" aria-label="LinkedIn profile"><span data-icon="linkedin"></span></a><span class="divider"></span><button type="button" id="replay"><span data-icon="replay"></span>Replay intro</button></div>
       </div>
     </section>
     <div class="wrap">
-      <div class="stats" aria-label="Portfolio highlights">
-        <div><span class="stat-icon" data-icon="layers"></span><strong>4</strong><small>Featured repositories</small></div>
-        <div><span class="stat-icon" data-icon="code"></span><strong>2</strong><small>Core languages</small></div>
-        <div><span class="stat-icon" data-icon="award"></span><strong>3</strong><small>Certifications & programs</small></div>
-        <div><span class="stat-icon" data-icon="cap"></span><strong>B.Tech</strong><small>Computer Science</small></div>
-      </div>
-      <section id="about" class="about section">
-        <div class="about-art"><img src="assets/portal.jpg" alt="Astronaut standing before a luminous violet portal" loading="lazy"></div>
+      <section id="about" class="section about">
+        <div class="about-art"><img src="assets/portal.jpg" alt="An astronaut looking into a violet portal"></div>
         <div class="about-copy">
-          <div class="eyebrow">ABOUT ME</div>
-          <h2>I Build Software<br>That <span>Solves Problems</span></h2>
-          <p>I'm Zeeshan Alam, an entry-level Software Engineer with a foundation in Python, SQL, backend development and real-time computer vision.</p>
-          <ul class="checks"><li>Python web and desktop applications</li><li>REST APIs and database integration</li><li>Responsive interfaces and reliable CRUD</li><li>OpenCV and MediaPipe experience</li></ul>
-          <a class="pill" href="https://github.com/zeeshan2alam">GitHub Profile <span aria-hidden="true">↗</span></a>
+          <div class="eyebrow">About me</div><h2>Behind the <span>code</span></h2>
+          <p>I’m Zeeshan, a software engineer based in Jharkhand, India. I like working through the details of everyday tools, from how a cart calculates a discount to how a database keeps track of stock.</p>
+          <p>For FreshCart, I built both the storefront and its FastAPI backend. I also work with Tkinter for desktop apps and MediaPipe for real-time computer vision.</p>
+          <a class="inline-link" href="#journey"><span data-icon="cap"></span> Education &amp; certifications</a>
         </div>
-      </section>
-      <section id="skills" class="section skills">
-        <div class="section-heading"><div class="eyebrow">WHAT I WORK WITH</div><h2>Skills That Drive <span>Development</span></h2></div>
-        <div class="skill-grid">
-          <article><span class="skill-icon" data-icon="code"></span><h3>Python</h3><p>OOP, exception handling and application logic.</p></article>
-          <article><span class="skill-icon" data-icon="server"></span><h3>Backend APIs</h3><p>Flask, FastAPI and REST endpoints.</p></article>
-          <article><span class="skill-icon" data-icon="layout"></span><h3>Frontend</h3><p>HTML5, CSS3, JavaScript and Bootstrap.</p></article>
-          <article><span class="skill-icon" data-icon="database"></span><h3>Databases</h3><p>MySQL, SQLite, SQL Server and CRUD.</p></article>
-          <article><span class="skill-icon" data-icon="eye"></span><h3>Computer Vision</h3><p>OpenCV, MediaPipe, NumPy and Pandas.</p></article>
-        </div>
-      </section>
-      <section class="section capabilities">
-        <div class="cap-intro"><div class="eyebrow">ENGINEERING FOCUS</div><h2>Built for <span>Real Use</span></h2><p>Core capabilities demonstrated across my projects.</p><a class="pill" href="#projects">View Projects <span aria-hidden="true">→</span></a></div>
-        <div class="cap-grid">
-          <article><strong>REST</strong><small>API development</small><div class="mini-wave" aria-hidden="true"></div></article>
-          <article><strong>CRUD</strong><small>Data management</small><div class="mini-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
-          <article><strong>SQL</strong><small>Database design</small><div class="mini-ring" aria-hidden="true"></div></article>
-          <article><strong>CV</strong><small>Vision applications</small><div class="mini-ring alternate" aria-hidden="true"></div></article>
-        </div>
-      </section>
-      <section id="projects" class="section projects">
-        <div class="section-heading"><div class="eyebrow">FEATURED WORK</div><h2>Selected <span>Projects</span></h2></div>
-        <div class="project-grid">
-          <a class="project-card" href="https://github.com/zeeshan2alam/freshcart-grocery-store"><div class="project-art art-store"><span>01 / WEB</span><b>▦</b></div><div class="project-info"><h3>FreshCart Grocery Store <span>↗</span></h3><p>Responsive storefront with cart, checkout and admin features.</p><small>JavaScript · HTML · CSS</small></div></a>
-          <a class="project-card" href="https://github.com/zeeshan2alam/freshcart-api"><div class="project-art art-api"><span>02 / API</span><b>⌘</b></div><div class="project-info"><h3>FreshCart API <span>↗</span></h3><p>FastAPI backend for products, orders, offers and stock.</p><small>Python · FastAPI</small></div></a>
-          <a class="project-card" href="https://github.com/zeeshan2alam/Bank-Account-Management-System"><div class="project-art art-bank"><span>03 / PYTHON</span><b>◇</b></div><div class="project-info"><h3>Bank Account System <span>↗</span></h3><p>Python application using OOP and core banking operations.</p><small>Python · OOP</small></div></a>
-          <a class="project-card" href="https://github.com/zeeshan2alam/Student-Management-System"><div class="project-art art-student"><span>04 / DATA</span><b>⌗</b></div><div class="project-info"><h3>Student Management <span>↗</span></h3><p>Modular student records application with SQLite CRUD.</p><small>Python · SQLite</small></div></a>
-        </div>
-      </section>
-      <section id="contact" class="contact section">
-        <div><div class="eyebrow">GET IN TOUCH</div><h2>Let's Build <span>Something</span></h2><p>Connect with me about software engineering opportunities and projects.</p></div>
-        <div class="actions"><a class="pill" href="https://www.linkedin.com/in/zeeshan-alam-4ab054428/">LinkedIn <span aria-hidden="true">↗</span></a><a class="text-action" href="https://github.com/zeeshan2alam">GitHub ↗</a></div>
       </section>
     </div>
+    <section id="projects" class="section wrap">
+      <div class="section-heading"><div class="eyebrow">Selected work</div><h2>Featured <span>projects</span></h2></div>
+      <div id="project-showcase"></div>
+      <noscript><a href="https://github.com/zeeshan2alam?tab=repositories">Browse Zeeshan’s projects on GitHub</a></noscript>
+    </section>
+    <section id="skills" class="section wrap">
+      <div class="section-heading"><div class="eyebrow">Tech stack</div><h2>Skills in <span>orbit</span></h2></div>
+      <div class="skill-stage">
+        <div id="galaxy" role="group" aria-label="Orbiting technologies"><div class="hub" aria-hidden="true"><img src="assets/za.svg" width="62" height="42" alt=""></div><div class="ring"></div><div class="ring"></div><div class="ring"></div></div>
+        <div class="skill-copy"><p>Choose a technology to see where I use it.</p>
+          <div class="skill-list" id="skill-list" role="group" aria-label="Select a skill"></div>
+          <div id="skill-detail" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+    <section id="github" class="section wrap"><div class="section-heading"><div class="eyebrow">On GitHub</div><h2>Code <span>activity</span></h2></div><div id="github-activity"></div></section>
+    <section id="journey" class="section wrap"><div class="section-heading"><div class="eyebrow">My journey</div><h2>Education &amp; <span>certifications</span></h2></div>
+      <div class="timeline">
+        <article><div class="timeline-date">2021 – 2025</div><div class="timeline-entry"><span data-icon="cap"></span><h3>B.Tech in Computer Science Engineering</h3><p>Sagar Institute of Science and Technology, Bhopal</p><small>CGPA 7.56 / 10</small></div></article>
+        <article><div class="timeline-date">February 2025</div><div class="timeline-entry"><span data-icon="cloud"></span><h3>AWS Solutions Architecture</h3><p>Forage · Job simulation</p><button type="button" class="inline-link" data-cert="aws"><span data-icon="award"></span>View credential</button></div></article>
+        <article><div class="timeline-date">January 2025</div><div class="timeline-entry"><span data-icon="plane"></span><h3>Skyscanner Software Engineering</h3><p>Forage · Job simulation</p><button type="button" class="inline-link" data-cert="sky"><span data-icon="award"></span>Program details</button></div></article>
+        <article><div class="timeline-date">Python</div><div class="timeline-entry"><span data-icon="code"></span><h3>PCAP · Programming Essentials in Python</h3><p>Python programming fundamentals</p><button type="button" class="inline-link" data-cert="pcap"><span data-icon="award"></span>Course details</button></div></article>
+      </div>
+    </section>
+    <section id="contact" class="section wrap">
+      <div class="contact-copy"><div class="eyebrow">Get in touch</div><h2>Let’s build <span>something.</span></h2>
+        <p>Have a role in mind or a project to discuss? Tell me a little about it and how I can reach you.</p>
+        <div class="available"><i></i>Open to software engineering roles</div>
+        <div class="contact-links"><a class="inline-link" href="https://www.linkedin.com/in/zeeshan-alam-4ab054428/"><span data-icon="linkedin"></span>LinkedIn</a><a class="inline-link" href="https://github.com/zeeshan2alam"><span data-icon="github"></span>GitHub</a><a class="inline-link" href="assets/zeeshan-alam-resume.pdf" download="Zeeshan-Alam-Resume.pdf"><span data-icon="download"></span>Résumé</a></div>
+      </div>
+      <form id="message-form" method="post" action="https://zeeshan-alam-portfolio-contact.wirylily512.chatgpt.site/contact">
+        <div class="fields"><label>Your name<input name="name" maxlength="80" autocomplete="name" placeholder="Full name" required></label><label>Email address<input name="email" autocomplete="email" type="email" maxlength="254" placeholder="you@company.com" required></label></div>
+        <label>Message<textarea name="message" rows="4" minlength="10" maxlength="2400" placeholder="Tell me about your project or opportunity…" required></textarea></label>
+        <input name="website" tabindex="-1" autocomplete="off" hidden><input name="id" type="hidden">
+        <small>Your contact details and message go to Zeeshan’s private inbox.</small>
+        <button class="button primary" type="submit"><span data-icon="send"></span>Send message</button>
+        <p id="delivery" role="status"></p>
+      </form>
+    </section>
   </main>
-  <footer class="wrap footer"><a class="brand" href="#home"><span class="monogram">ZA</span><span class="brand-name">Zeeshan Alam<br>Software Engineer</span></a><p>© <span id="year">2026</span> Zeeshan Alam</p><a href="#home">Back to top ↑</a></footer>
+  <footer class="wrap footer"><a href="#home" class="brand"><img src="assets/za.svg" width="45" height="35" alt="Zeeshan Alam home"></a><span>© <span id="year">2026</span> Zeeshan Alam</span><a href="#home">Back to top</a></footer>
+  <dialog id="credential" aria-labelledby="credential-title"><button class="icon-btn close" aria-label="Close credential" type="button"><span data-icon="close"></span></button><div id="credential-body"></div></dialog>
+  <aside id="ask" aria-label="Portfolio assistant"><div class="chat-panel" hidden>
+    <div class="chat-bar"><span class="spark" data-icon="spark"></span><div><strong>Ask Zeeshan</strong><small>Portfolio assistant · On this device</small></div><button class="icon-btn" type="button" aria-label="Close assistant"><span data-icon="close"></span></button></div>
+    <div class="messages" role="log" aria-label="Conversation" aria-live="polite"><div class="reply">Hi! I can help you explore Zeeshan’s work. What would you like to know?</div></div>
+    <div class="suggestions"><button>Python projects</button><button>Tech stack</button><button>Hiring</button></div>
+    <form id="chat-form"><input aria-label="Ask about Zeeshan" placeholder="Ask about Zeeshan…" maxlength="350" required autocomplete="off"><button aria-label="Send question" class="icon-btn" type="submit"><span data-icon="send"></span></button></form>
+  </div><button class="ask-toggle" type="button" aria-expanded="false" aria-label="Ask Zeeshan"><span data-icon="spark"></span><span>Ask Zeeshan</span></button></aside>
+  <canvas id="traveller" aria-hidden="true"></canvas>
+  <noscript><style>#ask,#skills,#github,.nav-tools button,#replay,[data-cert],#message-form{display:none!important}</style><p class="wrap"><a class="inline-link" href="https://zeeshan-alam-portfolio-contact.wirylily512.chatgpt.site/">Open the contact form</a></p></noscript>
 </body>
 </html>

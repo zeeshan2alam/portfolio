@@ -1,0 +1,313 @@
+/* The chart stays readable with or without motion, in both color schemes. */
+#github-activity {
+  --gh-base:#28263d;
+  --gh-1:#8253d6;
+  --gh-2:#ac78ff;
+  --gh-3:#de91ff;
+  --gh-4:#73efec;
+  --gh-c0:#a574ff;
+  --gh-c1:#67dcf3;
+  --gh-c2:#ff81c3;
+  --gh-c3:#efb860;
+  --gh-c4:#4bd6a6;
+  --gh-c5:#798fff;
+  --gh-c6:#9692b6;
+  font-variant-numeric:tabular-nums;
+}
+html[data-theme="light"] #github-activity {
+  --gh-base:#e6e3f3;
+  --gh-1:#a882ef;
+  --gh-2:#8942d9;
+  --gh-3:#5c23b9;
+  --gh-4:#007f99;
+  --gh-c0:#7944cd;
+  --gh-c1:#0094ae;
+  --gh-c2:#d04289;
+}
+#github-activity .gh-panel {
+  border:1px solid var(--line);
+  border-radius:22px;
+  background:radial-gradient(ellipse at 94% 0%,#9553ff17,transparent 50%),var(--panel);
+  color:var(--text);
+  overflow:hidden;
+  --pad:clamp(18px,2.6vw,32px);
+}
+#github-activity .gh-head,
+#github-activity .gh-details,
+#github-activity .gh-breakdown {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+}
+#github-activity .gh-head {
+  padding:15px var(--pad);
+  border-bottom:1px solid var(--line);
+}
+#github-activity .gh-profile {
+  font-weight:600;
+  font-size:15px;
+  color:var(--text);
+}
+#github-activity .gh-profile:hover { color:var(--violet); }
+#github-activity .gh-range,
+#github-activity .gh-note {
+  font-size:12px;
+  line-height:1.5;
+  color:var(--muted);
+  margin:0;
+}
+#github-activity .gh-columns {
+  display:grid;
+  grid-template-columns:minmax(0,1.95fr) minmax(327px,1fr);
+}
+#github-activity .gh-history,
+#github-activity .gh-languages {
+  padding:var(--pad);
+  min-width:0;
+}
+#github-activity .gh-history {
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+#github-activity .gh-metrics {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  margin:0;
+}
+#github-activity .gh-metrics>div {
+  display:flex;
+  flex-direction:column-reverse;
+  gap:3px;
+}
+#github-activity .gh-metrics>div+div {
+  border-left:1px solid var(--line);
+  padding-left:clamp(10px,2vw,28px);
+}
+#github-activity dt {
+  font-size:13px;
+  color:var(--muted);
+}
+#github-activity dd {
+  margin:0;
+  font-size:clamp(29px,3vw,40px);
+  line-height:1.1;
+  letter-spacing:-.04em;
+  font-weight:600;
+}
+#github-activity .gh-details { margin-top:4px; }
+#github-activity .gh-readout {
+  font-size:13px;
+  line-height:1.4;
+  font-weight:500;
+}
+#github-activity .gh-controls {
+  display:flex;
+  border:1px solid var(--line);
+  padding:3px;
+  border-radius:30px;
+  background:var(--bg);
+}
+#github-activity .gh-controls button {
+  padding:6px 12px;
+  border-radius:30px;
+  background:transparent;
+  color:var(--muted);
+  border:0;
+  font:inherit;
+  font-size:12px;
+  cursor:pointer;
+}
+#github-activity .gh-controls button[aria-pressed="true"] {
+  background:#7138be;
+  color:white;
+}
+#github-activity .gh-controls button:hover { text-decoration:underline; text-underline-offset:3px; }
+#github-activity .gh-sr {
+  position:absolute;
+  width:1px;
+  height:1px;
+  clip-path:inset(50%);
+  overflow:hidden;
+}
+#github-activity .gh-chart {
+  overflow-x:auto;
+  scrollbar-width:thin;
+  scrollbar-color:var(--gh-base) transparent;
+  padding:3px;
+  margin:-3px;
+}
+#github-activity .gh-days, #github-activity .gh-months {
+  display:grid;
+  grid-template-columns:repeat(var(--cols),minmax(0,1fr));
+  gap:3px;
+}
+#github-activity .gh-days {
+  grid-template-rows:18px repeat(7,auto);
+  min-width:560px;
+}
+#github-activity .gh-days .gh-cell {
+  aspect-ratio:1;
+  border-radius:2px;
+  background:var(--gh-base);
+}
+#github-activity .gh-stamp, #github-activity .gh-months span {
+  color:var(--muted);
+  font-size:10px;
+  font-weight:500;
+  line-height:1.1;
+}
+#github-activity .gh-stamp { grid-row:1; }
+#github-activity .gh-cell {
+  display:block;
+  width:100%;
+  min-width:0;
+  padding:0;
+  border:0;
+  cursor:crosshair;
+  font:inherit;
+  color:inherit;
+}
+#github-activity .gh-days [data-level="1"] { background:var(--gh-1); }
+#github-activity .gh-days [data-level="2"] { background:var(--gh-2); }
+#github-activity .gh-days [data-level="3"] { background:var(--gh-3); }
+#github-activity .gh-days [data-level="4"] { background:var(--gh-4); box-shadow:0 0 11px #65eafa45; }
+#github-activity .gh-months {
+  gap:clamp(3px,.7vw,9px);
+  min-width:230px;
+  padding-bottom:21px;
+  padding-top:1px;
+}
+#github-activity .gh-months .gh-cell {
+  height:98px;
+  border-radius:5px;
+  background:var(--gh-base);
+  position:relative;
+}
+#github-activity .gh-months .gh-cell::before {
+  content:"";
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  height:var(--level);
+  border-radius:5px;
+  background:linear-gradient(0deg,var(--gh-c0),var(--gh-c1));
+}
+#github-activity .gh-months span {
+  position:absolute;
+  top:calc(100% + 7px);
+  left:50%;
+  transform:translateX(-50%);
+}
+#github-activity .gh-cell:hover,
+#github-activity .gh-cell:focus-visible {
+  outline:2px solid var(--text);
+  outline-offset:1px;
+}
+#github-activity .gh-languages {
+  border-left:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:20px;
+}
+#github-activity h3 { font-size:19px; font-weight:600; line-height:1.25; margin:0; }
+#github-activity .gh-breakdown {
+  flex-wrap:nowrap;
+  gap:clamp(12px,1.7vw,22px);
+}
+#github-activity .gh-ring {
+  flex:none;
+  width:min(44%,148px);
+  aspect-ratio:1;
+  background:var(--gh-base);
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  box-shadow:0 0 52px #965bff15;
+}
+#github-activity .gh-center {
+  background:var(--panel);
+  width:78%;
+  height:78%;
+  border-radius:50%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+#github-activity .gh-center strong {
+  font-size:clamp(26px,2.5vw,34px);
+  font-weight:600;
+  line-height:1.2;
+}
+#github-activity .gh-center span {
+  color:var(--muted);
+  font-size:11px;
+}
+#github-activity .gh-key {
+  margin:0;
+  padding:0;
+  flex:auto;
+  list-style:none;
+  display:grid;
+  gap:11px;
+  min-width:0;
+}
+#github-activity .gh-key li {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:13px;
+}
+#github-activity .gh-key li span { overflow-wrap:anywhere; }
+#github-activity .gh-key i { flex:none; width:9px; height:9px; border-radius:50%; }
+#github-activity .gh-key strong { font-weight:500; margin-left:auto; }
+@media (prefers-reduced-motion:no-preference) {
+  #github-activity.gh-visible .gh-days .gh-cell {
+    animation:gh-unfold .42s ease calc(var(--col) * 9ms) backwards;
+  }
+  #github-activity.gh-visible .gh-months .gh-cell::before {
+    transform-origin:bottom;
+    animation:gh-unfold .52s ease calc(var(--col) * 38ms) backwards;
+  }
+  #github-activity.gh-visible .gh-ring { animation:gh-ring-in .85s ease-out both; }
+}
+@keyframes gh-unfold { from {transform:scaleY(.25);opacity:.15;} }
+@keyframes gh-ring-in { from {transform:scale(.94);opacity:.3;} }
+@media (max-width:1050px) {
+  #github-activity .gh-columns {grid-template-columns:minmax(0,1fr);}
+  #github-activity .gh-languages {
+    border-left:none;
+    border-top:1px solid var(--line);
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(270px,1fr);
+    align-content:center;
+    row-gap:5px;
+  }
+  #github-activity .gh-languages h3 {align-self:end;}
+  #github-activity .gh-breakdown {grid-row:1/3;grid-column:2;}
+  #github-activity .gh-ring {width:108px;}
+}
+@media (max-width:650px) {
+  #github-activity .gh-languages {display:flex;gap:16px;}
+  #github-activity .gh-languages h3 {align-self:start;}
+  #github-activity .gh-metrics dt {font-size:11px;}
+  #github-activity .gh-metrics {grid-template-columns:1.1fr .95fr .95fr;}
+  #github-activity .gh-range {font-size:11px;}
+  #github-activity .gh-head {gap:4px 14px;}
+  #github-activity .gh-controls button {padding:7px 12px;}
+}
+@media (max-width:540px) {
+  #github-activity .gh-details {flex-direction:column-reverse;align-items:start;}
+  #github-activity .gh-months span {font-size:0;}
+  #github-activity .gh-months span::before {content:attr(data-initial);font-size:11px;}
+}
+@media (max-width:370px) {
+  #github-activity .gh-panel {--pad:12px;}
+  #github-activity .gh-ring {width:98px;}
+  #github-activity .gh-metrics dt {font-size:10px;}
+}
