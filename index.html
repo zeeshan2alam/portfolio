@@ -67,7 +67,10 @@
     </section>
     <div class="wrap">
       <section id="about" class="section about">
-        <div class="about-art"><img src="assets/portal.jpg" alt="An astronaut looking into a violet portal"></div>
+        <div class="about-art">
+          <video id="about-video" muted loop playsinline preload="metadata" src="assets/about-video.mp4" aria-label="About me animation"></video>
+          <button class="about-video-toggle" type="button" aria-label="Pause about animation" hidden>Pause video</button>
+        </div>
         <div class="about-copy">
           <div class="eyebrow">About me</div><h2>Behind the <span>code</span></h2>
           <p>I’m Zeeshan, a software engineer based in Jharkhand, India. I like working through the details of everyday tools, from how a cart calculates a discount to how a database keeps track of stock.</p>
